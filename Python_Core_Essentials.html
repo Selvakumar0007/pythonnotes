@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Core Essentials — Reference</title>
+<style>
+  :root{
+    --ink:#1c2733; --muted:#5b6b7b; --brand:#1f3a5f; --brand2:#2c6e8f;
+    --accent:#4a78b5; --code-bg:#f5f7fa; --code-border:#4a78b5;
+    --rule:#d7dee6; --tip-bg:#eef6f1; --tip-bd:#3a9d6b; --warn-bg:#fdf3e7; --warn-bd:#d79338;
+  }
+  *{box-sizing:border-box;}
+  html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  body{
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); line-height:1.55; margin:0; background:#fff; font-size:13px;
+  }
+  .page{ max-width:920px; margin:0 auto; padding:24px 36px 60px; }
+  code,pre,kbd{ font-family:Consolas,"SFMono-Regular",Menlo,Monaco,"Courier New",monospace; }
+
+  /* Cover */
+  .cover{ text-align:center; padding:120px 20px 80px; page-break-after:always; }
+  .cover h1{ font-size:46px; color:var(--brand); margin:0 0 6px; border:0; padding:0; }
+  .cover .sub{ font-size:19px; color:var(--brand2); margin:0 0 40px; letter-spacing:.5px; }
+  .cover .meta{ color:var(--muted); font-size:14px; margin-top:60px; }
+  .cover .py{ display:inline-block; margin:30px auto; padding:10px 26px; border:2px solid var(--accent);
+              border-radius:40px; color:var(--accent); font-weight:600; letter-spacing:1px; }
+
+  /* Headings */
+  h1{ font-size:25px; color:var(--brand); border-bottom:3px solid var(--accent);
+      padding-bottom:6px; margin:0 0 14px; page-break-before:always; }
+  h1.nobreak{ page-break-before:auto; }
+  h2{ font-size:18px; color:var(--brand2); margin:22px 0 6px; border-bottom:1px solid var(--rule); padding-bottom:3px; }
+  h3{ font-size:14.5px; color:var(--ink); margin:16px 0 4px; }
+  p{ margin:7px 0; }
+  .lead{ color:var(--muted); font-size:13.5px; margin-bottom:4px; }
+  .why{ font-size:12.5px; color:var(--muted); font-style:italic; margin:4px 0 2px; }
+
+  /* Inline code */
+  p code, li code, td code{ background:var(--code-bg); border:1px solid var(--rule);
+      padding:1px 5px; border-radius:4px; font-size:12px; color:#b3306b; }
+
+  /* Code blocks */
+  pre{ background:var(--code-bg); border:1px solid var(--rule); border-left:4px solid var(--code-border);
+       border-radius:6px; padding:11px 14px; margin:9px 0; overflow:auto;
+       font-size:12px; line-height:1.45; white-space:pre-wrap; word-wrap:break-word;
+       page-break-inside:avoid; }
+  pre .c{ color:#6a8a4a; }      /* comment */
+  pre .o{ color:#9a6b00; }      /* output */
+
+  /* Tables */
+  table{ border-collapse:collapse; width:100%; margin:10px 0; font-size:12.5px; page-break-inside:avoid; }
+  th,td{ border:1px solid var(--rule); padding:6px 9px; text-align:left; vertical-align:top; }
+  th{ background:#eef2f7; color:var(--brand); }
+  tr:nth-child(even) td{ background:#fafbfc; }
+
+  /* Callouts */
+  .tip,.warn{ border-radius:6px; padding:9px 13px; margin:11px 0; font-size:12.5px; page-break-inside:avoid; }
+  .tip{ background:var(--tip-bg); border-left:4px solid var(--tip-bd); }
+  .warn{ background:var(--warn-bg); border-left:4px solid var(--warn-bd); }
+  .tip b,.warn b{ color:var(--ink); }
+
+  /* TOC */
+  .toc{ page-break-after:always; }
+  .toc h1{ page-break-before:auto; }
+  .toc ol{ columns:2; column-gap:40px; padding-left:20px; }
+  .toc li{ margin:5px 0; break-inside:avoid; }
+  .toc a{ color:var(--brand2); text-decoration:none; }
+  .toc a:hover{ text-decoration:underline; }
+
+  ul,ol{ margin:7px 0; padding-left:22px; }
+  li{ margin:3px 0; }
+  hr{ border:0; border-top:1px solid var(--rule); margin:18px 0; }
+
+  /* Screen-only banner */
+  .banner{ background:#1f3a5f; color:#fff; padding:12px 18px; font-size:13px; border-radius:8px; margin-bottom:18px; }
+  .banner kbd{ background:#fff; color:#1f3a5f; padding:1px 7px; border-radius:4px; font-weight:700; }
+  @media print{ .no-print{ display:none !important; } .page{ max-width:none; padding:0 6px; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="banner no-print">
+    📄 <b>To save this as a PDF:</b> press <kbd>Ctrl</kbd>+<kbd>P</kbd> (or <kbd>Cmd</kbd>+<kbd>P</kbd>),
+    choose <b>“Save as PDF”</b> as the destination, and enable <b>“Background graphics”</b> for the colored code blocks.
+    This banner won’t appear in the PDF.
+  </div>
+
+  <!-- ===== COVER ===== -->
+  <div class="cover">
+    <h1>Python</h1>
+    <div class="sub">Core Essentials — A Reference Guide</div>
+    <div class="py">3.x · BEGINNER → INTERMEDIATE</div>
+    <div class="meta">
+      Syntax · Data Types · Operators · Control Flow · Loops<br>
+      Data Structures · Functions · Modules · Files · Exceptions · OOP
+    </div>
+  </div>
+
+  <!-- ===== TOC ===== -->
+  <div class="toc">
+    <h1 class="nobreak">Table of Contents</h1>
+    <ol>
+      <li><a href="#basics">Python Basics &amp; Syntax</a></li>
+      <li><a href="#datatypes">Data Types (Overview)</a></li>
+      <li><a href="#operators">Operators</a></li>
+      <li><a href="#io">Input &amp; Output</a></li>
+      <li><a href="#conversion">Type Conversion</a></li>
+      <li><a href="#strings">Strings</a></li>
+      <li><a href="#controlflow">Control Flow</a></li>
+      <li><a href="#loops">Loops</a></li>
+      <li><a href="#datastructures">Data Structures</a></li>
+      <li><a href="#functions">Functions</a></li>
+      <li><a href="#modules">Modules &amp; Packages</a></li>
+      <li><a href="#files">File Handling</a></li>
+      <li><a href="#exceptions">Exception Handling</a></li>
+      <li><a href="#oop">Object-Oriented Programming</a></li>
+      <li><a href="#appendix">Appendix: Built-ins &amp; PEP 8</a></li>
+    </ol>
+  </div>
+
+  <!-- ===== 1. BASICS ===== -->
+  <h1 id="basics">1 · Python Basics &amp; Syntax</h1>
+  <p class="lead">Python is an interpreted, dynamically-typed, high-level language designed to be readable.</p>
+  <p><b>What “interpreted” means:</b> you don't compile your program into a separate executable first. The Python interpreter reads your <code>.py</code> file and runs it line by line, top to bottom. This makes the write-test cycle fast — change the file and run it again.</p>
+  <p><b>What “dynamically typed” means:</b> you never declare the type of a variable. Python figures out the type from the value you assign, and the same variable can later hold a value of a different type. This is flexible but means type mistakes surface at run time, not before.</p>
+
+  <h2>Comments</h2>
+  <p>Comments are notes for humans; the interpreter ignores them. Use them to explain <i>why</i> code does something, not to repeat <i>what</i> it does.</p>
+<pre><span class="c"># Single-line comment starts with #</span>
+print("Hello, World!")          <span class="c"># run with:  python file.py</span>
+
+"""
+Triple-quoted strings are often used
+as multi-line comments / docstrings.
+"""</pre>
+
+  <h2>Indentation defines blocks</h2>
+  <p>Most languages group code with braces <code>{ }</code>. Python uses <b>indentation</b> instead: lines indented to the same level belong to the same block. The colon <code>:</code> at the end of a line (after <code>if</code>, <code>for</code>, <code>def</code>, etc.) signals that an indented block follows. This is why consistent indentation isn't just style in Python — it's syntax.</p>
+<pre>if True:
+    print("indented 4 spaces")   <span class="c"># this line is inside the if</span>
+print("back to normal")          <span class="c"># this line is outside</span></pre>
+  <div class="warn"><b>Important:</b> Use <b>4 spaces</b> per level. Never mix tabs and spaces — it raises <code>TabError</code>.</div>
+
+  <h2>Variables &amp; assignment</h2>
+  <p>A variable is just a <b>name that points to a value</b> (an object in memory). The <code>=</code> sign binds the name on the left to the value on the right. You don't reserve a type or size in advance — assigning a new value simply re-points the name.</p>
+<pre>x = 10                 <span class="c"># no type declaration needed</span>
+name = "Alice"
+pi = 3.14
+x = "now a string"     <span class="c"># type can change (dynamic typing)</span>
+
+a = b = c = 5          <span class="c"># multiple assignment, same value</span>
+p, q, r = 1, 2, 3      <span class="c"># unpacking</span>
+p, q = q, p            <span class="c"># swap without a temp variable</span></pre>
+  <p class="why">The swap trick works because Python evaluates the whole right side first, then assigns — no temporary variable needed.</p>
+
+  <h2>Naming rules &amp; conventions</h2>
+  <p>Rules are enforced by Python; conventions are agreements between programmers that keep code consistent and readable.</p>
+  <ul>
+    <li>Start with a letter or <code>_</code>; may contain letters, digits, <code>_</code>. Case-sensitive (<code>age</code> ≠ <code>Age</code>).</li>
+    <li>Cannot be a keyword (<code>if</code>, <code>for</code>, <code>class</code>, <code>True</code>, …).</li>
+    <li><b>snake_case</b> for variables/functions, <b>UPPER_CASE</b> for constants, <b>PascalCase</b> for classes.</li>
+  </ul>
+
+  <!-- ===== 2. DATA TYPES ===== -->
+  <h1 id="datatypes">2 · Data Types (Overview)</h1>
+  <p class="lead">A data type tells Python what kind of value something is and what you can do with it.</p>
+  <p>The type determines available operations: you can multiply numbers, join strings, and look up keys in a dictionary — but not mix those up. Every value in Python is an <b>object</b> carrying its own type, which you can inspect with <code>type(x)</code>.</p>
+
+  <table>
+    <tr><th>Category</th><th>Types</th><th>Example</th><th>Mutable?</th></tr>
+    <tr><td>Numeric</td><td><code>int</code>, <code>float</code>, <code>complex</code></td><td><code>10</code>, <code>3.14</code>, <code>2+3j</code></td><td>No</td></tr>
+    <tr><td>Boolean</td><td><code>bool</code></td><td><code>True</code>, <code>False</code></td><td>No</td></tr>
+    <tr><td>Text</td><td><code>str</code></td><td><code>"hello"</code></td><td>No</td></tr>
+    <tr><td>Sequence</td><td><code>list</code>, <code>tuple</code>, <code>range</code></td><td><code>[1,2]</code>, <code>(1,2)</code></td><td>list only</td></tr>
+    <tr><td>Set</td><td><code>set</code>, <code>frozenset</code></td><td><code>{1,2,3}</code></td><td>set only</td></tr>
+    <tr><td>Mapping</td><td><code>dict</code></td><td><code>{"a":1}</code></td><td>Yes</td></tr>
+    <tr><td>None</td><td><code>NoneType</code></td><td><code>None</code></td><td>No</td></tr>
+  </table>
+
+<pre>type(42)            <span class="o"># &lt;class 'int'&gt;</span>
+type(3.14)          <span class="o"># &lt;class 'float'&gt;</span>
+type("hi")          <span class="o"># &lt;class 'str'&gt;</span>
+type([1, 2])        <span class="o"># &lt;class 'list'&gt;</span>
+isinstance(42, int) <span class="o"># True</span></pre>
+
+  <p><b>Why mutability matters:</b> a <i>mutable</i> object can be changed in place after creation; an <i>immutable</i> one cannot — “changing” it actually builds a new object. This becomes important when two names point at the same mutable object: editing through one name is visible through the other, because they're the same object.</p>
+  <div class="tip"><b>Rule of thumb:</b> numbers, <code>str</code>, and <code>tuple</code> are immutable (safe to share); <code>list</code>, <code>dict</code>, and <code>set</code> are mutable (changes are shared).</div>
+
+  <!-- ===== 3. OPERATORS ===== -->
+  <h1 id="operators">3 · Operators</h1>
+  <p class="lead">Operators are symbols that perform actions on values (called operands).</p>
+
+  <h2>Arithmetic</h2>
+  <p>Standard math. The two that surprise beginners: <code>/</code> always gives a <code>float</code> (even <code>4/2</code> is <code>2.0</code>), while <code>//</code> divides and throws away the fractional part. <code>%</code> (modulo) gives the remainder — handy for “is this even?” (<code>n % 2 == 0</code>) or wrapping around a range.</p>
+<pre>7 + 2     <span class="o"># 9</span>      7 - 2   <span class="o"># 5</span>
+7 * 2     <span class="o"># 14</span>     7 / 2   <span class="o"># 3.5  (always float)</span>
+7 // 2    <span class="o"># 3   (floor division)</span>
+7 % 2     <span class="o"># 1   (remainder / modulo)</span>
+7 ** 2    <span class="o"># 49  (power)</span></pre>
+
+  <h2>Comparison (return <code>bool</code>)</h2>
+  <p>Comparisons ask a yes/no question and evaluate to <code>True</code> or <code>False</code>. Note <code>==</code> (equal value) is different from <code>=</code> (assignment). Python even lets you chain them — <code>1 &lt; 5 &lt; 10</code> reads like math and means “5 is between 1 and 10”.</p>
+<pre>7 == 7    <span class="o"># True</span>     7 != 2   <span class="o"># True</span>
+7 &gt; 2     <span class="o"># True</span>     7 &lt; 2    <span class="o"># False</span>
+7 &gt;= 7    <span class="o"># True</span>     7 &lt;= 2   <span class="o"># False</span>
+1 &lt; 5 &lt; 10 <span class="o"># True  (chained comparison)</span></pre>
+
+  <h2>Logical</h2>
+  <p>Combine conditions. <code>and</code> is True only if both sides are; <code>or</code> if at least one is; <code>not</code> flips a boolean. They <b>short-circuit</b>: <code>and</code> stops at the first falsy value and <code>or</code> at the first truthy one, so the right side may never run — useful for guards like <code>x != 0 and 10/x &gt; 1</code>.</p>
+<pre>True and False   <span class="o"># False</span>
+True or False    <span class="o"># True</span>
+not True         <span class="o"># False</span>
+(5 &gt; 3) and (2 &lt; 4)   <span class="o"># True</span></pre>
+
+  <h2>Assignment (augmented)</h2>
+  <p>Augmented operators are shorthand: <code>x += 2</code> means <code>x = x + 2</code>. They make “update this variable using its own value” shorter and clearer.</p>
+<pre>x = 5
+x += 2    <span class="c"># x = x + 2  -&gt; 7</span>
+x -= 1    <span class="c"># 6</span>
+x *= 3    <span class="c"># 18</span>
+x //= 4   <span class="c"># 4</span>
+x **= 2   <span class="c"># 16</span></pre>
+
+  <h2>Identity &amp; membership</h2>
+  <p><code>is</code> asks “are these the <b>same object</b> in memory?” while <code>==</code> asks “do they have the <b>same value</b>?” Two lists can be equal (<code>==</code>) yet not identical (<code>is</code>). Use <code>is</code> mainly with <code>None</code>. <code>in</code> tests membership — whether a value appears inside a sequence, set, or dict.</p>
+<pre>a = [1, 2]
+b = a
+a is b           <span class="o"># True   (same object)</span>
+a is not None    <span class="o"># True</span>
+
+2 in [1, 2, 3]   <span class="o"># True</span>
+"x" not in "abc" <span class="o"># True</span></pre>
+
+  <h2>Bitwise</h2>
+  <p>These work on the individual binary bits of integers. You won't need them often as a beginner, but they appear in flags, permissions, and low-level code.</p>
+<pre>5 &amp; 3     <span class="o"># 1   AND</span>
+5 | 3     <span class="o"># 7   OR</span>
+5 ^ 3     <span class="o"># 6   XOR</span>
+~5        <span class="o"># -6  NOT</span>
+5 &lt;&lt; 1    <span class="o"># 10  left shift</span>
+5 &gt;&gt; 1    <span class="o"># 2   right shift</span></pre>
+
+  <!-- ===== 4. I/O ===== -->
+  <h1 id="io">4 · Input &amp; Output</h1>
+  <p class="lead">Input/output is how a program communicates with the outside world — here, the terminal.</p>
+
+  <h2>print()</h2>
+  <p><code>print()</code> displays values on screen. By default it separates multiple arguments with a space and ends with a newline. You can change both with the <code>sep</code> and <code>end</code> keyword arguments — useful for formatting output exactly how you want.</p>
+<pre>print("a", "b", "c")               <span class="o"># a b c</span>
+print("a", "b", sep="-")           <span class="o"># a-b</span>
+print("no newline", end=" ")       <span class="c"># stays on same line</span>
+print(1, 2, 3, sep=", ", end="!\n")<span class="o"># 1, 2, 3!</span></pre>
+
+  <h2>f-strings (formatted output)</h2>
+  <p>An f-string (prefix <code>f</code>) lets you embed expressions directly inside a string using <code>{ }</code>. It's the modern, readable way to build strings from variables. After a colon you can add a <b>format spec</b> to control decimals, width, alignment, thousands separators, and number bases.</p>
+<pre>name, age = "Alice", 30
+print(f"{name} is {age}")          <span class="o"># Alice is 30</span>
+print(f"{3.14159:.2f}")            <span class="o"># 3.14   (2 decimals)</span>
+print(f"{1000000:,}")              <span class="o"># 1,000,000</span>
+print(f"{42:&gt;6}")                  <span class="o"># '    42' (right-align, width 6)</span>
+print(f"{'hi':^6}")                <span class="o"># '  hi  ' (center)</span>
+print(f"{255:x}")                  <span class="o"># ff   (hex)</span></pre>
+
+  <h2>input() — always returns a string</h2>
+  <p><code>input()</code> pauses the program and waits for the user to type a line, then returns it as a <b>string</b> — even if they typed digits. To do math with it you must convert first, e.g. with <code>int()</code> or <code>float()</code>.</p>
+<pre>name = input("Your name: ")        <span class="c"># reads text</span>
+age  = int(input("Age: "))         <span class="c"># convert to number</span></pre>
+
+  <!-- ===== 5. CONVERSION ===== -->
+  <h1 id="conversion">5 · Type Conversion (Casting)</h1>
+  <p class="lead">Converting a value from one type to another.</p>
+  <p>You convert constantly: user input arrives as text and must become numbers; numbers must become strings to join into messages; lists become sets to remove duplicates. Each type has a matching function (<code>int()</code>, <code>float()</code>, <code>str()</code>, <code>list()</code>…). Conversion creates a <i>new</i> value — the original is unchanged.</p>
+<pre>int("42")        <span class="o"># 42</span>
+int(3.9)         <span class="o"># 3   (truncates, does not round)</span>
+int("ff", 16)    <span class="o"># 255 (parse with base 16)</span>
+float("3.14")    <span class="o"># 3.14</span>
+str(42)          <span class="o"># '42'</span>
+bool(0)          <span class="o"># False   (0, "", [], {}, None are falsy)</span>
+bool("x")        <span class="o"># True</span>
+list("abc")      <span class="o"># ['a', 'b', 'c']</span>
+tuple([1, 2])    <span class="o"># (1, 2)</span>
+set([1, 1, 2])   <span class="o"># {1, 2}  (removes duplicates)</span>
+dict([("a", 1)]) <span class="o"># {'a': 1}</span></pre>
+  <p class="why">“Truthiness”: when a value is used as a condition, empty/zero values (<code>0</code>, <code>""</code>, <code>[]</code>, <code>{}</code>, <code>None</code>) count as <code>False</code>; everything else as <code>True</code>.</p>
+  <div class="warn"><b>Watch out:</b> <code>int("3.5")</code> raises <code>ValueError</code> because <code>"3.5"</code> isn't a whole number as text. Convert to float first: <code>int(float("3.5"))</code>.</div>
+
+  <!-- ===== 6. STRINGS ===== -->
+  <h1 id="strings">6 · Strings</h1>
+  <p class="lead">A string (<code>str</code>) is a sequence of characters used for all text.</p>
+  <p>Strings are <b>immutable</b>: once created they can't be modified in place, so every “editing” method (upper-casing, replacing, stripping) returns a brand-new string and leaves the original untouched. Because a string is a sequence, you can access characters by position.</p>
+
+  <h2>Indexing &amp; slicing</h2>
+  <p>Indexing is <b>zero-based</b>: the first character is at index <code>0</code>. Negative indexes count from the end (<code>-1</code> is the last). <i>Slicing</i> <code>[start:stop:step]</code> extracts a range — <code>start</code> is included, <code>stop</code> is excluded. Omit a part to use its default (beginning, end, or step of 1).</p>
+<pre>s = "Python"
+s[0]      <span class="o"># 'P'   (first)</span>
+s[-1]     <span class="o"># 'n'   (last)</span>
+s[0:3]    <span class="o"># 'Pyt' (start:stop, stop excluded)</span>
+s[2:]     <span class="o"># 'thon'</span>
+s[::2]    <span class="o"># 'Pto' (every 2nd)</span>
+s[::-1]   <span class="o"># 'nohtyP' (reverse)</span>
+len(s)    <span class="o"># 6</span></pre>
+
+  <h2>Common methods</h2>
+  <p>Methods are functions that belong to an object; you call them with a dot: <code>"hi".upper()</code>. Below are the ones you'll use most for cleaning, searching, and transforming text. Remember they return new strings — assign the result if you want to keep it.</p>
+<pre>"  Hi There  ".strip()      <span class="o"># 'Hi There'  (trim whitespace)</span>
+"hello".upper()             <span class="o"># 'HELLO'</span>
+"HELLO".lower()             <span class="o"># 'hello'</span>
+"hello world".title()       <span class="o"># 'Hello World'</span>
+"a,b,c".split(",")          <span class="o"># ['a', 'b', 'c']  (str -&gt; list)</span>
+"-".join(["a", "b", "c"])   <span class="o"># 'a-b-c'          (list -&gt; str)</span>
+"hello".replace("l", "L")   <span class="o"># 'heLLo'</span>
+"hello".find("l")           <span class="o"># 2   (-1 if not found)</span>
+"hello".count("l")          <span class="o"># 2</span>
+"hello".startswith("he")    <span class="o"># True</span>
+"hello".endswith("lo")      <span class="o"># True</span>
+"123".isdigit()             <span class="o"># True</span>
+"abc".isalpha()             <span class="o"># True</span></pre>
+
+  <div class="tip"><b>Tip:</b> <code>split</code> and <code>join</code> are opposites and pair up constantly — split a line into fields, process them, then join them back into a line. Strings also support <code>+</code> (concatenate) and <code>*</code> (repeat).</div>
+
+  <!-- ===== 7. CONTROL FLOW ===== -->
+  <h1 id="controlflow">7 · Control Flow</h1>
+  <p class="lead">Control flow lets a program make decisions and run different code depending on conditions.</p>
+
+  <h2>if / elif / else</h2>
+  <p>Python checks each condition <b>in order</b> and runs the block of the <i>first</i> one that is true, then skips the rest. <code>elif</code> (“else if”) adds more cases; <code>else</code> is the fallback when none matched. Only one branch ever runs.</p>
+<pre>score = 75
+if score &gt;= 90:
+    grade = "A"
+elif score &gt;= 75:
+    grade = "B"
+elif score &gt;= 60:
+    grade = "C"
+else:
+    grade = "F"
+print(grade)            <span class="o"># B</span></pre>
+
+  <h2>Ternary (conditional expression)</h2>
+  <p>When you just need to pick one of two values, a ternary expression does it on one line. Read it as: “use this <code>if</code> the condition holds, otherwise that.”</p>
+<pre>age = 20
+status = "adult" if age &gt;= 18 else "minor"
+print(status)           <span class="o"># adult</span></pre>
+
+  <h2>match / case (Python 3.10+)</h2>
+  <p>A cleaner alternative to a long <code>if/elif</code> chain when you're comparing one value against many fixed options. The underscore <code>_</code> is the catch-all default.</p>
+<pre>command = "start"
+match command:
+    case "start":
+        print("Starting...")
+    case "stop":
+        print("Stopping...")
+    case _:                 <span class="c"># _ is the default / catch-all</span>
+        print("Unknown")</pre>
+
+  <!-- ===== 8. LOOPS ===== -->
+  <h1 id="loops">8 · Loops</h1>
+  <p class="lead">Loops repeat a block of code, so you don't write the same thing many times.</p>
+  <p>Use a <b>for</b> loop when you're iterating over items you already have (a list, string, range, etc.) — “do this for each item.” Use a <b>while</b> loop when you repeat until some condition changes and you don't know the count in advance.</p>
+
+  <h2>for loop</h2>
+  <p><code>range(start, stop, step)</code> generates numbers on demand; <code>stop</code> is excluded. It's the usual way to repeat a fixed number of times.</p>
+<pre>for fruit in ["apple", "banana"]:
+    print(fruit)
+
+for i in range(3):          <span class="c"># 0, 1, 2</span>
+    print(i)
+
+for i in range(2, 10, 2):   <span class="c"># start, stop, step -&gt; 2 4 6 8</span>
+    print(i)</pre>
+
+  <h2>while loop</h2>
+  <p>A <code>while</code> loop keeps running as long as its condition stays true. You must change something inside the loop so the condition eventually becomes false — otherwise it loops forever.</p>
+<pre>n = 5
+while n &gt; 0:
+    print(n)
+    n -= 1                  <span class="c"># this is what eventually stops it</span></pre>
+
+  <h2>break, continue, else</h2>
+  <p><code>break</code> exits the loop immediately. <code>continue</code> skips to the next iteration. A loop's <code>else</code> (less common) runs only if the loop finished <i>without</i> hitting a <code>break</code> — handy for “searched everything and found nothing” logic.</p>
+<pre>for i in range(10):
+    if i == 3:
+        continue           <span class="c"># skip the rest of this iteration</span>
+    if i == 6:
+        break              <span class="c"># exit the loop entirely</span>
+    print(i)               <span class="o"># 0 1 2 4 5</span>
+else:
+    print("loop finished") <span class="c"># runs only if no break occurred</span></pre>
+
+  <h2>enumerate &amp; zip</h2>
+  <p><code>enumerate</code> gives you both the index and the item while looping — cleaner than tracking a counter yourself. <code>zip</code> walks several iterables together, pairing up their items position by position (it stops at the shortest one).</p>
+<pre>for index, value in enumerate(["a", "b"]):
+    print(index, value)    <span class="o"># 0 a  /  1 b</span>
+
+names = ["Tom", "Ann"]
+ages  = [30, 25]
+for name, age in zip(names, ages):
+    print(name, age)       <span class="o"># Tom 30  /  Ann 25</span></pre>
+
+  <!-- ===== 9. DATA STRUCTURES ===== -->
+  <h1 id="datastructures">9 · Data Structures</h1>
+  <p class="lead">Data structures hold collections of values. Picking the right one makes code simpler and faster.</p>
+  <p>Quick guide: use a <b>list</b> for an ordered collection you'll change; a <b>tuple</b> for a fixed group of values; a <b>set</b> when items must be unique or you need fast “is it in here?” checks; a <b>dict</b> to look things up by a key (like a real dictionary: word → definition).</p>
+
+  <h2>List — ordered, mutable</h2>
+  <p>The workhorse collection: ordered, indexable, and changeable. Add, remove, sort, and reorder freely. A <b>list comprehension</b> builds a new list in one readable line — read <code>[x**2 for x in range(5)]</code> as “x squared, for each x in 0..4.”</p>
+<pre>nums = [3, 1, 2]
+nums.append(4)        <span class="c"># add one item to the end -&gt; [3,1,2,4]</span>
+nums.insert(0, 9)     <span class="c"># insert at index -&gt; [9,3,1,2,4]</span>
+nums.extend([5, 6])   <span class="c"># add multiple items</span>
+nums.remove(9)        <span class="c"># remove first matching value</span>
+nums.pop()            <span class="c"># remove &amp; return the last item</span>
+nums.sort()           <span class="c"># sort in place (ascending)</span>
+nums.reverse()        <span class="c"># reverse in place</span>
+len(nums)             <span class="c"># how many items</span>
+
+squares = [x**2 for x in range(5)]   <span class="o"># [0,1,4,9,16] list comprehension</span>
+evens   = [x for x in range(10) if x % 2 == 0]  <span class="c"># with a filter</span></pre>
+
+  <h2>Tuple — ordered, immutable</h2>
+  <p>Like a list but <b>fixed</b>: you can't add, remove, or change items after creation. Use tuples for data that shouldn't change (coordinates, RGB colors, a database row) and for returning multiple values from a function. Because they're immutable, tuples can be dictionary keys.</p>
+<pre>point = (3, 4)
+point[0]              <span class="o"># 3</span>
+x, y = point          <span class="c"># unpack into two variables</span>
+single = (5,)         <span class="c"># a 1-item tuple needs the trailing comma</span>
+point.count(3)        <span class="o"># 1</span>
+point.index(4)        <span class="o"># 1</span></pre>
+
+  <h2>Set — unordered, unique</h2>
+  <p>A set stores <b>unique</b> items with no duplicates and no defined order. It's perfect for membership tests and for set math (union, intersection, difference) — the same operations you learned in math class.</p>
+<pre>s = {1, 2, 2, 3}      <span class="o"># {1, 2, 3} duplicates removed</span>
+s.add(4)
+s.discard(1)          <span class="c"># remove safely (remove() errors if missing)</span>
+
+a, b = {1, 2, 3}, {2, 3, 4}
+a | b                 <span class="o"># {1,2,3,4}  union (everything)</span>
+a &amp; b                 <span class="o"># {2,3}      intersection (in both)</span>
+a - b                 <span class="o"># {1}        difference (in a, not b)</span>
+a ^ b                 <span class="o"># {1,4}      symmetric (in one, not both)</span></pre>
+
+  <h2>Dict — key/value pairs</h2>
+  <p>A dictionary maps <b>keys</b> to <b>values</b>, letting you look data up by a meaningful name instead of a numeric position. Keys must be unique and immutable (strings and numbers are typical). Lookups are very fast regardless of size.</p>
+<pre>person = {"name": "Alice", "age": 30}
+person["name"]            <span class="o"># 'Alice'  (look up by key)</span>
+person.get("email", "—")  <span class="o"># '—'  (default if key is missing)</span>
+person["city"] = "Paris"  <span class="c"># add or update a key</span>
+person.pop("age")         <span class="c"># remove a key, return its value</span>
+
+person.keys()             <span class="c"># all keys</span>
+person.values()           <span class="c"># all values</span>
+for k, v in person.items():   <span class="c"># loop over pairs</span>
+    print(k, v)
+
+squared = {n: n**2 for n in range(4)}  <span class="o"># {0:0,1:1,2:4,3:9} dict comprehension</span></pre>
+
+  <!-- ===== 10. FUNCTIONS ===== -->
+  <h1 id="functions">10 · Functions</h1>
+  <p class="lead">A function is a named, reusable block of code that performs one task.</p>
+  <p>Functions let you write logic once and call it many times, give a name to an idea, and break big problems into small testable pieces. You <i>define</i> a function with <code>def</code> and <i>call</i> it by its name with parentheses. <code>return</code> sends a value back to the caller; without it a function returns <code>None</code>.</p>
+
+  <h2>Definition &amp; arguments</h2>
+  <p><b>Parameters</b> are the names in the definition; <b>arguments</b> are the actual values you pass in. A <i>default</i> value makes a parameter optional. You can pass arguments by position or by name (<i>keyword arguments</i>), which is clearer and order-independent.</p>
+<pre>def greet(name, greeting="Hello"):   <span class="c"># greeting has a default value</span>
+    """Return a greeting string."""  <span class="c"># docstring: what it does</span>
+    return f"{greeting}, {name}!"
+
+greet("Alice")                  <span class="o"># 'Hello, Alice!'</span>
+greet("Bob", "Hi")              <span class="o"># 'Hi, Bob!'</span>
+greet(greeting="Hey", name="Cy")<span class="c"># keyword arguments, any order</span></pre>
+
+  <h2>*args and **kwargs</h2>
+  <p>Sometimes you don't know how many arguments will be passed. <code>*args</code> collects extra positional arguments into a tuple; <code>**kwargs</code> collects extra keyword arguments into a dict. This lets one function accept a flexible number of inputs.</p>
+<pre>def total(*args):          <span class="c"># args is a tuple of all positionals</span>
+    return sum(args)
+total(1, 2, 3)             <span class="o"># 6</span>
+
+def info(**kwargs):        <span class="c"># kwargs is a dict of named args</span>
+    for k, v in kwargs.items():
+        print(k, "=", v)
+info(name="Al", age=30)</pre>
+
+  <h2>Scope, lambda, recursion</h2>
+  <p><b>Scope</b> is where a name is visible. Variables created inside a function are <i>local</i> and vanish when it returns; <code>global</code> lets you modify a variable defined outside. A <b>lambda</b> is a tiny anonymous function for one-off use. <b>Recursion</b> is a function that calls itself — every recursive function needs a <i>base case</i> to stop, or it runs forever.</p>
+<pre>count = 0
+def increment():
+    global count           <span class="c"># modify the outer/global variable</span>
+    count += 1
+
+double = lambda x: x * 2   <span class="c"># anonymous one-line function</span>
+double(5)                  <span class="o"># 10</span>
+
+def factorial(n):          <span class="c"># calls itself; n &lt;= 1 is the base case</span>
+    return 1 if n &lt;= 1 else n * factorial(n - 1)
+factorial(5)               <span class="o"># 120</span></pre>
+
+  <div class="tip"><b>Type hints (optional):</b> <code>def add(a: int, b: int) -&gt; int: return a + b</code> documents the expected types. They aid readability and tools but are <i>not</i> enforced at run time.</div>
+
+  <!-- ===== 11. MODULES ===== -->
+  <h1 id="modules">11 · Modules &amp; Packages</h1>
+  <p class="lead">A module is a file of reusable code; a package is a folder of modules.</p>
+  <p>Modules let you organize code and reuse work — your own and others'. Python ships with a large <b>standard library</b> of ready-made modules, and you can install more. <code>import</code> brings a module's code into your file so you can use its functions.</p>
+
+  <h2>Importing</h2>
+  <p>Three common forms: import the whole module (then prefix with its name), import specific names directly, or import under a shorter alias. Prefixing (<code>math.sqrt</code>) keeps it obvious where a function came from.</p>
+<pre>import math                     <span class="c"># import the whole module</span>
+math.sqrt(16)                   <span class="o"># 4.0</span>
+
+from random import randint      <span class="c"># import just one name</span>
+randint(1, 6)                   <span class="c"># random int 1..6</span>
+
+import datetime as dt           <span class="c"># import under an alias</span>
+dt.date.today()                 <span class="c"># today's date</span></pre>
+
+  <h2>Handy standard-library modules</h2>
+  <table>
+    <tr><th>Module</th><th>Use for</th><th>Example</th></tr>
+    <tr><td><code>math</code></td><td>math functions</td><td><code>math.pi</code>, <code>math.ceil(2.1)</code></td></tr>
+    <tr><td><code>random</code></td><td>randomness</td><td><code>random.choice([1,2,3])</code></td></tr>
+    <tr><td><code>datetime</code></td><td>dates &amp; times</td><td><code>datetime.date.today()</code></td></tr>
+    <tr><td><code>os</code></td><td>files / paths / env</td><td><code>os.getcwd()</code></td></tr>
+    <tr><td><code>sys</code></td><td>interpreter info</td><td><code>sys.argv</code></td></tr>
+    <tr><td><code>json</code></td><td>JSON data</td><td><code>json.dumps(obj)</code></td></tr>
+  </table>
+
+  <h2>Installing packages &amp; the main guard</h2>
+  <p>Third-party packages (not in the standard library) are installed with <code>pip</code> from your terminal. The <code>if __name__ == "__main__":</code> block is a common idiom: code inside it runs only when the file is executed directly, but <i>not</i> when the file is imported by another module — so you can both run and reuse a file.</p>
+<pre><span class="c"># In the terminal (not inside Python):</span>
+<span class="c">#   pip install requests</span>
+
+def main():
+    print("Program logic here")
+
+if __name__ == "__main__":   <span class="c"># True only when run directly</span>
+    main()</pre>
+
+  <!-- ===== 12. FILES ===== -->
+  <h1 id="files">12 · File Handling</h1>
+  <p class="lead">Reading from and writing to files lets your program keep data after it closes.</p>
+  <p>You <code>open()</code> a file in a particular <b>mode</b>, work with it, then close it. The mode decides whether you're reading, writing (which overwrites!), or appending, and whether the data is text or binary.</p>
+
+  <h2>Modes</h2>
+  <table>
+    <tr><th>Mode</th><th>Meaning</th></tr>
+    <tr><td><code>"r"</code></td><td>read (default; error if file missing)</td></tr>
+    <tr><td><code>"w"</code></td><td>write (creates the file, or <b>overwrites</b> existing content)</td></tr>
+    <tr><td><code>"a"</code></td><td>append (creates if needed; adds to the end)</td></tr>
+    <tr><td><code>"r+"</code></td><td>read and write</td></tr>
+    <tr><td><code>"b"</code></td><td>binary mode, e.g. <code>"rb"</code>, <code>"wb"</code> (images, etc.)</td></tr>
+  </table>
+
+  <h2>Reading &amp; writing</h2>
+  <p>Always use the <code>with</code> statement: it automatically closes the file for you when the block ends, even if an error occurs. Looping over the file object reads it one line at a time, which is memory-friendly for large files.</p>
+<pre><span class="c"># Write (overwrites the file)</span>
+with open("notes.txt", "w", encoding="utf-8") as f:
+    f.write("line 1\n")
+    f.writelines(["line 2\n", "line 3\n"])
+
+<span class="c"># Read the whole file as one string</span>
+with open("notes.txt", "r", encoding="utf-8") as f:
+    content = f.read()
+
+<span class="c"># Read line by line (best for big files)</span>
+with open("notes.txt") as f:
+    for line in f:
+        print(line.rstrip())   <span class="c"># rstrip() drops the trailing newline</span></pre>
+
+  <h2>JSON files</h2>
+  <p>JSON is a common text format for structured data (and the language of most web APIs). The <code>json</code> module converts between Python objects (dicts, lists) and JSON text — <code>dump</code>/<code>load</code> for files, <code>dumps</code>/<code>loads</code> for strings.</p>
+<pre>import json
+
+data = {"name": "Alice", "scores": [90, 85]}
+with open("data.json", "w") as f:
+    json.dump(data, f, indent=2)   <span class="c"># Python dict -&gt; JSON file</span>
+
+with open("data.json") as f:
+    loaded = json.load(f)          <span class="c"># JSON file -&gt; Python dict</span></pre>
+
+  <!-- ===== 13. EXCEPTIONS ===== -->
+  <h1 id="exceptions">13 · Exception Handling</h1>
+  <p class="lead">Exceptions are errors that happen while a program runs. Handling them stops a crash and lets you respond gracefully.</p>
+  <p>When something goes wrong (dividing by zero, a missing file, bad input), Python <i>raises</i> an exception. If nothing catches it, the program stops. You <i>catch</i> exceptions with <code>try/except</code> so your program can recover or show a friendly message instead.</p>
+
+  <h2>try / except / else / finally</h2>
+  <p>Put risky code in <code>try</code>. Each <code>except</code> handles a specific error type. <code>else</code> runs only if no exception happened; <code>finally</code> always runs — perfect for cleanup like closing a resource.</p>
+<pre>try:
+    result = 10 / 0
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+except (ValueError, TypeError) as e:   <span class="c"># handle several types; e holds details</span>
+    print("Bad value:", e)
+else:
+    print("Runs only if no exception")
+finally:
+    print("Always runs (cleanup)")</pre>
+
+  <h2>Raising &amp; custom exceptions</h2>
+  <p>Use <code>raise</code> to signal an error yourself when something is invalid — better to fail clearly than continue with bad data. For your own error categories, define a class that inherits from <code>Exception</code>.</p>
+<pre>def set_age(age):
+    if age &lt; 0:
+        raise ValueError("Age cannot be negative")
+    return age
+
+class InsufficientFundsError(Exception):   <span class="c"># your own exception type</span>
+    pass
+
+raise InsufficientFundsError("Balance too low")</pre>
+
+  <h2>Common built-in exceptions</h2>
+  <p>Knowing the usual exception types helps you catch the right one (catch specific errors, not everything blindly).</p>
+  <table>
+    <tr><th>Exception</th><th>Raised when…</th></tr>
+    <tr><td><code>ValueError</code></td><td>right type, wrong value (<code>int("x")</code>)</td></tr>
+    <tr><td><code>TypeError</code></td><td>wrong type for the operation (<code>"a" + 1</code>)</td></tr>
+    <tr><td><code>KeyError</code></td><td>dictionary key not found</td></tr>
+    <tr><td><code>IndexError</code></td><td>list index out of range</td></tr>
+    <tr><td><code>FileNotFoundError</code></td><td>opening a file that doesn't exist</td></tr>
+    <tr><td><code>ZeroDivisionError</code></td><td>dividing by zero</td></tr>
+  </table>
+
+  <!-- ===== 14. OOP ===== -->
+  <h1 id="oop">14 · Object-Oriented Programming</h1>
+  <p class="lead">OOP models things as <b>objects</b> that bundle data (attributes) with behavior (methods).</p>
+  <p>A <b>class</b> is a blueprint; an <b>object</b> (or instance) is a concrete thing built from it. For example, <code>Dog</code> is the class; <code>Rex</code> and <code>Buddy</code> are instances, each with their own name and age but sharing the same behavior. OOP helps you model real-world concepts and keep related data and functions together.</p>
+
+  <h2>Class, __init__, methods</h2>
+  <p><code>__init__</code> is the <b>constructor</b>: it runs automatically when you create an instance and sets up its starting attributes. <code>self</code> refers to the particular instance, so each object keeps its own data. Methods are functions defined inside the class. <code>__str__</code> controls what <code>print()</code> shows.</p>
+<pre>class Dog:
+    species = "Canis familiaris"   <span class="c"># class attribute: shared by all dogs</span>
+
+    def __init__(self, name, age):  <span class="c"># constructor, runs on creation</span>
+        self.name = name            <span class="c"># instance attributes: unique per dog</span>
+        self.age = age
+
+    def bark(self):                 <span class="c"># method; self = this instance</span>
+        return f"{self.name} says woof!"
+
+    def __str__(self):              <span class="c"># defines how print() shows it</span>
+        return f"Dog({self.name}, {self.age})"
+
+d = Dog("Rex", 3)                   <span class="c"># create an instance</span>
+d.bark()          <span class="o"># 'Rex says woof!'</span>
+print(d)          <span class="o"># Dog(Rex, 3)</span>
+d.species         <span class="o"># 'Canis familiaris'</span></pre>
+
+  <h2>Inheritance</h2>
+  <p>Inheritance lets a class reuse and extend another. The <i>child</i> gets the <i>parent's</i> attributes and methods, and can override them or add new ones. <code>super()</code> calls the parent's version — commonly used to run the parent's <code>__init__</code> before adding extra setup.</p>
+<pre>class Animal:
+    def __init__(self, name):
+        self.name = name
+    def speak(self):
+        return "..."
+
+class Cat(Animal):                 <span class="c"># Cat inherits from Animal</span>
+    def speak(self):               <span class="c"># override the parent method</span>
+        return f"{self.name} says meow"
+
+class Puppy(Animal):
+    def __init__(self, name, breed):
+        super().__init__(name)     <span class="c"># run the parent constructor first</span>
+        self.breed = breed
+
+Cat("Tom").speak()                 <span class="o"># 'Tom says meow'</span>
+isinstance(Cat("T"), Animal)       <span class="o"># True (a Cat is also an Animal)</span></pre>
+
+  <h2>Encapsulation conventions</h2>
+  <p>Encapsulation means keeping an object's internal data protected and exposing a clean interface. Python uses naming conventions rather than hard rules: a single underscore means “internal, please don't touch”; a double underscore triggers name-mangling for stronger hiding. A <code>@property</code> lets a method be accessed like a simple attribute.</p>
+<pre>class Account:
+    def __init__(self):
+        self.owner = "public"      <span class="c"># public: use freely</span>
+        self._balance = 0          <span class="c"># _ = internal use (by convention)</span>
+        self.__pin = 1234          <span class="c"># __ = name-mangled (harder to access)</span>
+
+    @property                      <span class="c"># call it like an attribute: acct.balance</span>
+    def balance(self):
+        return self._balance</pre>
+
+  <div class="tip"><b>The four pillars of OOP:</b> <b>Encapsulation</b> (bundle data + methods, hide internals), <b>Inheritance</b> (reuse via parent classes), <b>Polymorphism</b> (same method name behaves correctly for different types — e.g. every animal's <code>speak()</code>), <b>Abstraction</b> (expose a simple interface, hide the complex details).</div>
+
+  <!-- ===== APPENDIX ===== -->
+  <h1 id="appendix">Appendix · Built-ins &amp; PEP 8</h1>
+  <p class="lead">Built-in functions are always available — no import needed. PEP 8 is Python's official style guide.</p>
+
+  <h2>Frequently used built-in functions</h2>
+  <table>
+    <tr><th>Function</th><th>Does</th><th>Example</th></tr>
+    <tr><td><code>len(x)</code></td><td>length / count of items</td><td><code>len("abc")</code> → 3</td></tr>
+    <tr><td><code>type(x)</code></td><td>the object's type</td><td><code>type(1)</code></td></tr>
+    <tr><td><code>range(...)</code></td><td>sequence of integers</td><td><code>range(5)</code></td></tr>
+    <tr><td><code>enumerate(x)</code></td><td>index + value pairs</td><td>in <code>for</code> loops</td></tr>
+    <tr><td><code>zip(a, b)</code></td><td>pair up iterables</td><td><code>zip([1],[2])</code></td></tr>
+    <tr><td><code>sorted(x)</code></td><td>new sorted list</td><td><code>sorted([3,1,2])</code></td></tr>
+    <tr><td><code>sum / min / max</code></td><td>aggregate numbers</td><td><code>sum([1,2,3])</code> → 6</td></tr>
+    <tr><td><code>abs(x)</code></td><td>absolute value</td><td><code>abs(-4)</code> → 4</td></tr>
+    <tr><td><code>round(x, n)</code></td><td>round to n decimals</td><td><code>round(3.14159, 2)</code></td></tr>
+    <tr><td><code>map(f, x)</code></td><td>apply f to each item</td><td><code>map(str, [1,2])</code></td></tr>
+    <tr><td><code>filter(f, x)</code></td><td>keep items where f is true</td><td><code>filter(None, x)</code></td></tr>
+    <tr><td><code>any / all</code></td><td>boolean test over an iterable</td><td><code>all([True, True])</code></td></tr>
+    <tr><td><code>isinstance(x, T)</code></td><td>type check</td><td><code>isinstance(1, int)</code></td></tr>
+    <tr><td><code>help / dir</code></td><td>introspection / discovery</td><td><code>dir(str)</code></td></tr>
+  </table>
+
+  <h2>PEP 8 — style quick tips</h2>
+  <p>Following a shared style makes code easier for everyone (including future you) to read. The highlights:</p>
+  <ul>
+    <li>4 spaces per indent; never tabs.</li>
+    <li><code>snake_case</code> for variables/functions, <code>PascalCase</code> for classes, <code>UPPER_CASE</code> for constants.</li>
+    <li>Spaces around operators: <code>x = a + b</code>, not <code>x=a+b</code>.</li>
+    <li>Keep lines reasonably short (≤ 79–99 characters).</li>
+    <li>Two blank lines between top-level functions/classes; one blank line inside.</li>
+    <li>Write docstrings (<code>"""..."""</code>) for modules, functions, and classes.</li>
+    <li>Prefer <code>is</code> / <code>is not</code> when comparing with <code>None</code>.</li>
+  </ul>
+
+  <hr>
+  <p style="text-align:center;color:#5b6b7b;font-size:12px;">
+    Python Core Essentials · Reference Guide · Beginner → Intermediate
+  </p>
+
+</div>
+</body>
+</html>
